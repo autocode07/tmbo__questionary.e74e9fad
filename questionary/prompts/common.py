@@ -450,10 +450,6 @@ class InquirerControl(FormattedTextControl):
 
         return tokens
 
-    def is_selection_a_separator(self) -> bool:
-        selected = self.choices[self.pointed_at]
-        return isinstance(selected, Separator)
-
     def is_selection_disabled(self) -> Optional[str]:
         return self.choices[self.pointed_at].disabled
 
