@@ -75,38 +75,6 @@ class Choice:
     description: Optional[str]
     """Choice description"""
 
-    def __init__(
-        self,
-        title: FormattedText,
-        value: Optional[Any] = None,
-        disabled: Optional[str] = None,
-        checked: Optional[bool] = False,
-        shortcut_key: Optional[Union[str, bool]] = True,
-        description: Optional[str] = None,
-    ) -> None:
-        self.disabled = disabled
-        self.title = title
-        self.checked = checked if checked is not None else False
-        self.description = description
-
-        if value is not None:
-            self.value = value
-        elif isinstance(title, list):
-            self.value = "".join([token[1] for token in title])
-        else:
-            self.value = title
-
-        if shortcut_key is not None:
-            if isinstance(shortcut_key, bool):
-                self.auto_shortcut = shortcut_key
-                self.shortcut_key = None
-            else:
-                self.shortcut_key = str(shortcut_key)
-                self.auto_shortcut = False
-        else:
-            self.shortcut_key = None
-            self.auto_shortcut = True
-
     @staticmethod
     def build(c: Union[str, "Choice", Dict[str, Any]]) -> "Choice":
         """Create a choice object from different representations.
