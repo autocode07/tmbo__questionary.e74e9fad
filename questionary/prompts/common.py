@@ -92,9 +92,9 @@ class Choice:
         if value is not None:
             self.value = value
         elif isinstance(title, list):
-            self.value = "".join([token[1] for token in title])
-        else:
             self.value = title
+        else:
+            self.value = "".join([token[1] for token in title])
 
         if shortcut_key is not None:
             if isinstance(shortcut_key, bool):
