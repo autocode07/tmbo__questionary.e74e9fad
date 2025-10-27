@@ -161,7 +161,7 @@ class Separator(Choice):
         super().__init__(self.line, None, "-")
 
 
-class InquirerControl(FormattedTextControl):
+class InquirerControl():
     SHORTCUT_KEYS = [
         "1",
         "2",
