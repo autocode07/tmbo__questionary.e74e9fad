@@ -363,7 +363,7 @@ class InquirerControl(FormattedTextControl):
                 tokens.append(("[SetCursorPosition]", ""))
             else:
                 pointer_length = len(self.pointer) if self.pointer is not None else 1
-                tokens.append(("class:text", " " * (2 + pointer_length)))
+                tokens.append(("class:text", (2 + pointer_length) * " "))
 
             if isinstance(choice, Separator):
                 tokens.append(("class:separator", "{}".format(choice.title)))
@@ -403,7 +403,7 @@ class InquirerControl(FormattedTextControl):
                     tokens.append(("class:selected", "{}".format(indicator)))
                 else:
                     if self.use_indicator:
-                        indicator = INDICATOR_UNSELECTED + " "
+                        indicator = " " + INDICATOR_UNSELECTED
                     else:
                         indicator = ""
 
